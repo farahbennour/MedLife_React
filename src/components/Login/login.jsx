@@ -2,6 +2,8 @@ import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AlertService from "../../Services/Alert.jsx";
+import logo from "../assets/logo.png";
+import patient from "../assets/patient.png";
 import "./login.css";
 
 export default function Login() {
@@ -69,12 +71,12 @@ const handleSubmit = async (e) => {
 
   return (
     <div className="login-page">
-      <img src="/src/assets/patient.png" alt="Décor haut" className="pill-top" />
-      <img src="/src/assets/patient.png" alt="Décor bas" className="pill-bottom" />
+     <img src={patient} alt="Décor haut" className="pill-top" />
+    <img src={patient} alt="Décor bas" className="pill-bottom" />
 
       <div className="login-container">
         <div className="login-card">
-          <img src="/src/assets/logo.png" className="image-login" alt="logo" />
+          <img src={logo} className="image-login" alt="logo" />
           <h2>Connexion</h2>
 
           <form onSubmit={handleSubmit}>

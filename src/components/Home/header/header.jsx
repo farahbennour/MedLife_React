@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
+import userIcon from "../assets/user.png";
 import './header.css';
 
 export default function Header() {
@@ -46,7 +48,7 @@ export default function Header() {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <div className="img-container">
-          <img src="/src/assets/logo.png" alt="MedLife" />
+          <img src={logo} alt="MedLife" />
         </div>
 
         {/* Menu principal */}
@@ -96,11 +98,7 @@ export default function Header() {
 
           ) : (
             <div className="user-menu">
-              <img 
-                src="/src/assets/user.png" 
-                alt="Utilisateur"
-                onClick={() => setUserOpen(!userOpen)}
-              />
+             <img src={userIcon} alt="Utilisateur" onClick={() => setUserOpen(!userOpen)} />
               {userOpen && (
                 <div className="user-dropdown-menu">
                   <NavLink 

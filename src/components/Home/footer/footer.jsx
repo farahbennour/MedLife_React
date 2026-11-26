@@ -1,4 +1,9 @@
 import "./footer.css";
+import "./footer.css";
+import facebook from "../assets/facebook.png";
+import instagram from "../assets/instagram.png";
+import linkedin from "../assets/linkedin.png";
+import youtube from "../assets/youtube.png";
 
 export default function Footer(){
   return (
@@ -12,10 +17,10 @@ export default function Footer(){
         <div>
           <h4 className="reseau">Réseaux Sociaux</h4>
           <div className="flex gap-3 mt-2">
-           <img src="/src/assets/facebook.png" alt="Facebook" className="h-8 w-8"/>
-            <img src="/src/assets/instagram.png" alt="Instagram" className="h-8 w-8"/>
-            <img src="/src/assets/linkedin.png" alt="LinkedIn" className="h-8 w-8"/>
-            <img src="/src/assets/youtube.png" alt="YouTube" className="h-8 w-8"/>
+           <img src={facebook} alt="Facebook" className="h-8 w-8" />
+            <img src={instagram} alt="Instagram" className="h-8 w-8" />
+            <img src={linkedin} alt="LinkedIn" className="h-8 w-8" />
+            <img src={youtube} alt="YouTube" className="h-8 w-8" />
           </div>
         </div>
       </div>
