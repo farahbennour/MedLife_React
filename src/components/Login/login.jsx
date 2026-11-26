@@ -2,8 +2,8 @@ import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AlertService from "../../Services/Alert.jsx";
-import logo from "../assets/logo.png";
-import patient from "../assets/patient.png";
+import logo from "../../assets/logo.png";
+import patient from "../../assets/patient.png";
 import "./login.css";
 
 export default function Login() {

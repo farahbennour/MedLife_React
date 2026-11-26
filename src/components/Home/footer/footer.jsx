@@ -1,9 +1,8 @@
+import facebook from "../../../assets/facebook.png";
+import instagram from "../../../assets/instagram.png";
+import linkedin from "../../../assets/linkedin.png";
+import youtube from "../../../assets/youtube.png";
 import "./footer.css";
-import "./footer.css";
-import facebook from "../assets/facebook.png";
-import instagram from "../assets/instagram.png";
-import linkedin from "../assets/linkedin.png";
-import youtube from "../assets/youtube.png";
 
 export default function Footer(){
   return (

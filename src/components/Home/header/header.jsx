@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
-import userIcon from "../assets/user.png";
+import logo from "../../../assets/logo.png";
+import userIcon from "../../../assets/user.png";
 import './header.css';
 
 export default function Header() {
