@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
-import "./Cliniques.css";
+import "./cliniques.css";
 import { useNavigate } from "react-router-dom";
 import { FaHospital, FaTrashAlt, FaEdit, FaPlus } from "react-icons/fa";
 
