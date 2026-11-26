@@ -3,7 +3,6 @@
 .rv-section {
   max-width: 1200px;
   margin: 40px auto;
-  padding: 0 20px;
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: #f9fafa;
   min-height: 100vh;
@@ -55,25 +54,22 @@
 }
 
 .rv-stat-item strong {
-  color: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);;
+  color: #79b4f8;
   font-size: 1.1rem;
 }
 
-/* Grid amélioré */
+/* Grid (sans perspective 3D) */
 .rv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 24px;
-  perspective: 1200px;
   align-items: stretch;
 }
 
-/* Card améliorée */
+/* Card (sans preserve-3d) */
 .rv-card {
   position: relative;
   cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 400ms ease, box-shadow 400ms ease;
   height: 240px;
   display: flex;
   align-items: center;
@@ -81,46 +77,26 @@
   background: transparent;
 }
 
-.rv-card.rv-editable::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);
-  border-radius: 18px;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 400ms ease;
-}
-
-.rv-card.rv-editable:hover::before {
-  opacity: 1;
-}
-
-/* Inner "rotating" surface amélioré */
+/* Surface interne */
 .rv-card-inner {
   width: 100%;
   height: 100%;
   border-radius: 20px;
   background: #ffffff;
-  box-shadow: 
+  box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.1),
     0 0 0 1px rgba(12, 34, 56, 0.06);
   padding: 24px;
   box-sizing: border-box;
   position: relative;
   z-index: 3;
-  transition: all 400ms ease;
-  transform-origin: center;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border: 1px solid rgba(12, 34, 56, 0.08);
 }
 
-/* layered faux shadows améliorés */
+/* Fausses ombres : statiques */
 .rv-shadow {
   position: absolute;
   left: 12px;
@@ -129,23 +105,22 @@
   height: 24px;
   border-radius: 16px;
   z-index: 1;
-  transition: transform 400ms ease, opacity 400ms ease;
   opacity: 0.3;
   filter: blur(8px);
 }
 
 .rv-shadow-1 {
   background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);
-  transform: translateZ(-15px) scale(0.95);
+  transform: scale(0.95);
 }
 
 .rv-shadow-2 {
   bottom: 24px;
   background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);
-  transform: translateZ(-30px) scale(0.9);
+  transform: scale(0.9);
 }
 
-/* Top area amélioré */
+/* Top area */
 .rv-card-top {
   display: flex;
   gap: 16px;
@@ -177,15 +152,15 @@
   background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
 }
 
-.rv-day { 
-  font-weight: 700; 
-  font-size: 20px; 
+.rv-day {
+  font-weight: 700;
+  font-size: 20px;
   line-height: 1;
 }
 
-.rv-month { 
-  font-size: 12px; 
-  text-transform: uppercase; 
+.rv-month {
+  font-size: 12px;
+  text-transform: uppercase;
   color: #e6f7f6;
   margin-top: 2px;
 }
@@ -196,33 +171,33 @@
   margin-top: 2px;
 }
 
-/* meta amélioré */
-.rv-meta { 
-  flex: 1; 
-  text-align: left; 
+/* Meta */
+.rv-meta {
+  flex: 1;
+  text-align: left;
 }
 
-.rv-clinic { 
-  font-weight: 600; 
+.rv-clinic {
+  font-weight: 600;
   color: #0f172a;
   font-size: 1.1rem;
 }
 
-.rv-service { 
-  font-size: 14px; 
-  color: #6b7280; 
+.rv-service {
+  font-size: 14px;
+  color: #6b7280;
   margin-top: 4px;
 }
 
-/* Body amélioré */
-.rv-body { 
+/* Body */
+.rv-body {
   margin-top: 12px;
   flex: 1;
 }
 
-.rv-doctor { 
-  margin: 8px 0; 
-  font-size: 18px; 
+.rv-doctor {
+  margin: 8px 0;
+  font-size: 18px;
   color: #0f172a;
   font-weight: 600;
 }
@@ -240,20 +215,20 @@
   font-size: 12px;
 }
 
-/* Footer amélioré */
-.rv-footer { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
-  gap: 8px; 
-  margin-top: 12px; 
+/* Footer */
+.rv-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.rv-status { 
-  padding: 8px 16px; 
-  border-radius: 20px; 
-  font-weight: 600; 
-  font-size: 12px; 
+.rv-status {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -267,7 +242,7 @@
   font-weight: 600;
 }
 
-/* Statuts améliorés */
+/* Statuts */
 .rv-status.rv-pending {
   background: linear-gradient(135deg, #f59e0b, #d97706);
   color: #ffffff;
@@ -275,50 +250,31 @@
 }
 
 .rv-status.rv-confirmed {
-  background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);;
+  background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);
   color: #ffffff;
   box-shadow: 0 4px 12px #79b4f8;
 }
 
 .rv-status.rv-cancelled {
- color: #374151;
+  background: #6b7280;
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
 }
 
 .rv-status.rv-completed {
-  background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);;
+  background: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(91, 140, 207, 0.2);
 }
 
-/* hover elevation - ANIMATION AMÉLIORÉE */
-.rv-card:hover .rv-card-inner {
-  box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(12, 34, 56, 0.1);
-  transform: translateZ(40px);
-  background: #f7fffd;
-}
-
-.rv-card:hover .rv-shadow-1 {
-  transform: translateZ(-20px) scale(0.92);
-  opacity: 0.4;
-}
-
-.rv-card:hover .rv-shadow-2 {
-  transform: translateZ(-40px) scale(0.85);
-  opacity: 0.3;
-}
-
-/* Animation préservée pour l'état annulé */
+/* État annulé */
 .rv-card.rv-cancel .rv-card-inner {
   opacity: 0.6;
   filter: grayscale(0.8) brightness(0.9);
   background: #f3f4f6;
 }
 
-/* États de chargement et d'erreur améliorés */
+/* États de chargement et d'erreur */
 .rv-loading {
   text-align: center;
   padding: 60px 20px;
@@ -330,13 +286,7 @@
   border: 4px solid #e6f7f6;
   border-top: 4px solid #79b4f8;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
   margin: 0 auto 20px;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
 }
 
 .rv-error-state {
@@ -378,7 +328,7 @@
   font-size: 1.1rem;
 }
 
-/* Modal amélioré */
+/* Modal */
 .rv-modal {
   position: fixed;
   top: 0;
@@ -402,7 +352,7 @@
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 
+  box-shadow:
     0 25px 50px rgba(0, 0, 0, 0.25),
     0 0 0 1px rgba(12, 34, 56, 0.1);
   border: 1px solid rgba(12, 34, 56, 0.08);
@@ -451,7 +401,7 @@
   padding: 30px;
 }
 
-/* Détails grid amélioré */
+/* Détails */
 .rv-detail-grid {
   display: grid;
   gap: 20px;
@@ -491,7 +441,7 @@
   text-transform: uppercase;
 }
 
-/* Message d'avertissement amélioré */
+/* Message d'avertissement */
 .rv-warning-message {
   background: rgba(245, 158, 11, 0.05);
   border: 1px solid rgba(245, 158, 11, 0.2);
@@ -521,7 +471,7 @@
   font-size: 0.9rem;
 }
 
-/* Actions du modal améliorées */
+/* Actions du modal */
 .rv-modal-actions {
   display: flex;
   gap: 12px;
@@ -547,13 +497,12 @@
 }
 
 .rv-btn-primary {
-  background:#0ea5e9;
+  background: #0ea5e9;
   color: white;
   box-shadow: 0 4px 12px rgba(75, 84, 93, 0.114);
 }
 
 .rv-btn-primary:hover {
-  transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.361);
 }
 
@@ -563,17 +512,17 @@
 }
 
 .rv-btn-secondary:hover {
-  background: rgba(12, 34, 56, 0.08);box-shadow: 0 4px 14px rgba(15, 23, 42, 0.139);
+  background: rgba(12, 34, 56, 0.08);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.139);
   color: #0f172a;
 }
 
 .rv-btn-danger {
   background: #6684a3;
-   color: #ffffff;
+  color: #ffffff;
 }
 
 .rv-btn-danger:hover {
-  transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.361);
 }
 
@@ -585,9 +534,9 @@
   font-size: 16px;
 }
 
-/* Informations sur les actions améliorées */
+/* Informations sur les actions */
 .rv-actions-info {
-  background:  rgba(15, 23, 42, 0.08);;
+  background: rgba(15, 23, 42, 0.08);
   border-radius: 16px;
   padding: 24px;
   margin: 0 30px 30px;
@@ -615,7 +564,7 @@
   margin-bottom: 0;
 }
 
-/* Formulaire d'édition amélioré */
+/* Formulaire d'édition */
 .rv-form-grid {
   display: grid;
   gap: 24px;
@@ -655,7 +604,7 @@
 .rv-form-select:focus {
   outline: none;
   border-color: #79b4f8;
-  box-shadow: 0 0 0 3px  rgba(15, 23, 42, 0.08);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
   background: #ffffff;
 }
 
@@ -687,39 +636,39 @@ input[type="datetime-local"]:focus:invalid {
     padding: 20px 15px;
     border-radius: 16px;
   }
-  
+
   .rv-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
   }
-  
+
   .rv-header-content h2 {
     font-size: 2rem;
   }
-  
+
   .rv-stats {
     width: 100%;
     justify-content: space-between;
   }
-  
+
   .rv-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  
+
   .rv-card {
     height: 220px;
   }
-  
+
   .rv-modal-content {
     margin: 10px;
   }
-  
+
   .rv-modal-actions {
     flex-direction: column;
   }
-  
+
   .rv-btn {
     min-width: auto;
   }
@@ -729,17 +678,17 @@ input[type="datetime-local"]:focus:invalid {
   .rv-card-inner {
     padding: 20px;
   }
-  
+
   .rv-modal-body {
     padding: 20px;
   }
-  
+
   .rv-detail-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
-  
+
   .rv-detail-value {
     text-align: left;
   }

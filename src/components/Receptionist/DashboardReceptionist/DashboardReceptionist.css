@@ -1,20 +1,27 @@
 :root {
-  --primary: #79b4f8;         /* lighter main blue */
-  --primary-light: #a6ccf5;   /* sidebar blue */
-  --primary-dark: #5a9ee6;    /* slightly deeper shade for contrast */
-  --accent: #e6f7f6;          /* matches sidebar accent */
+  --primary: #79b4f8;
+  --primary-light: #a6ccf5;
+  --primary-dark: #5a9ee6;
+  --accent: #e6f7f6;
   --card: rgba(255, 255, 255, 0.95);
   --card-glass: rgba(255, 255, 255, 0.35);
   --muted: #6b7280;
   --background: #f9fafa;
   --gradient: linear-gradient(135deg, #a6ccf5 0%, #79b4f8 100%);
+  --sidebar-width: 300px; /* doit être égale à la largeur réelle de ta sidebar */
+}
+
+/* FIX : le padding/border ne s'ajoutent plus aux largeurs */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
   margin: 0;
+  overflow-x: hidden; /* FIX : pas de scroll horizontal global */
   background: var(--background);
-  background-image: 
+  background-image:
     radial-gradient(at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
     radial-gradient(at 20% 80%, rgba(30, 64, 175, 0.1) 0%, transparent 50%);
 }
@@ -24,7 +31,9 @@ body {
 ================================= */
 .dashboard-root {
   padding: 20px;
-  margin-left: 310px;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+  overflow-x: hidden; /* FIX : était "scroll" */
   transition: margin-left 0.3s ease;
   animation: fadeInUp 0.8s ease-out;
 }
@@ -45,20 +54,13 @@ body {
   50% { transform: translateY(-10px) rotate(2deg); }
 }
 
-@media (max-width: 1024px) {
-  .dashboard-root {
-    margin-left: 0;
-    padding-top: 80px;
-  }
-}
-
 /* GLASS EFFECTS */
 .glass-effect {
   background: var(--card-glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 
+  box-shadow:
     0 8px 32px rgba(30, 64, 175, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
@@ -68,7 +70,7 @@ body {
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
+  box-shadow:
     0 8px 32px rgba(30, 64, 175, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
@@ -88,7 +90,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
+  background:
     radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
 }
@@ -141,8 +143,7 @@ body {
   border-radius: 50%;
 }
 
-
-/* CIRCLE CARDS UPDATED */
+/* CIRCLE CARDS */
 .circle-card {
   background: linear-gradient(180deg, #a6ccf5 0%, #33b3b0 100%);
   color: white;
@@ -178,22 +179,26 @@ body {
   margin-bottom: 10px;
 }
 
-
 /* MAIN GRID */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); /* FIX : colonnes qui ne débordent plus */
   gap: 30px;
+}
+
+.dashboard-grid > * {
+  min-width: 0; /* FIX : le contenu ne pousse plus la colonne */
 }
 
 /* SERVICES SECTION */
 .services-container {
   background: var(--gradient);
-  padding: 2rem;
+  padding: 1.25rem;
   border-radius: 20px;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   position: relative;
   overflow: hidden;
+  width: 100%;
 }
 
 .services-container::before {
@@ -208,9 +213,8 @@ body {
 
 .services-section h2 {
   color: rgb(255, 255, 255);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-  margin-top: -10%;
+  font-size: 1.8rem;
+  margin: 0 0 1.2rem; /* FIX : plus de margin-top en % */
   position: relative;
   z-index: 2;
   text-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -218,9 +222,11 @@ body {
 
 .cards-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 25px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 0;
   position: relative;
   z-index: 2;
 }
@@ -228,9 +234,14 @@ body {
 .service-card {
   background: var(--card);
   border-radius: 20px;
-  padding: 25px 20px;
+  padding: 18px 14px;
   text-align: center;
-  box-shadow: 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  box-shadow:
     0 10px 30px rgba(30, 64, 175, 0.1),
     0 1px 0 rgba(255, 255, 255, 0.8) inset;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -256,17 +267,18 @@ body {
 
 .service-card:hover {
   transform: translateY(-12px) scale(1.03);
-  box-shadow: 
+  box-shadow:
     0 20px 40px rgba(30, 64, 175, 0.2),
     0 1px 0 rgba(255, 255, 255, 0.8) inset;
 }
 
 .service-image-box {
-  height: 100px;
+  height: 85px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
   transition: transform 0.4s ease;
 }
 
@@ -275,8 +287,9 @@ body {
 }
 
 .service-img {
-  max-width: 80%;
-  max-height: 80%;
+  max-width: 70%;
+  max-height: 100%;
+  object-fit: contain;
   filter: drop-shadow(0 5px 15px rgba(30, 64, 175, 0.3));
   transition: all 0.4s ease;
 }
@@ -286,15 +299,17 @@ body {
 }
 
 .service-card h3 {
-  margin: 10px 0 8px;
+  margin: 8px 0 6px;
   color: var(--primary-dark);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
 }
 
 .service-card p {
-  margin: 0 10px 10px;
+  margin: 0;
   font-size: 13px;
+  overflow-wrap: anywhere;
   color: var(--muted);
   line-height: 1.4;
 }
@@ -306,10 +321,10 @@ body {
   padding: 25px;
   box-shadow: 0 8px 30px rgba(30, 64, 175, 0.1);
   transition: transform 0.3s ease;
-  display: block;       /* permet le scroll horizontal */
+  display: block;
   width: 100%;
-  overflow-x: auto;
-  white-space: nowrap;  /* empêche le texte de se casser */
+  max-width: 100%;
+  overflow-x: auto;      /* le scroll horizontal reste dans ce conteneur */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -325,16 +340,29 @@ body {
 
 .users-section table {
   width: 100%;
+  min-width: 560px;        /* en dessous, on scrolle dans le bloc */
   border-collapse: collapse;
+  font-size: 0.85rem;
 }
 
 .users-section th, .users-section td {
-  padding: 15px 12px;
+  padding: 10px 8px;
   text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: break-word;
   border-bottom: 1px solid #e2e8f0;
 }
 
+.users-section td:first-child,
+.users-section th:first-child {
+  white-space: normal;     /* le nom du médecin peut passer à la ligne */
+  min-width: 140px;
+}
+
 .users-section th {
+  position: sticky;
+  top: 0;
   color: var(--primary);
   font-weight: 600;
   background: rgba(30, 64, 175, 0.05);
@@ -353,6 +381,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 25px;
+  min-width: 0;
 }
 
 /* USER CARD */
@@ -418,20 +447,18 @@ body {
   font-size: 1.3rem;
 }
 
+/* FIX : la grille ne garde que ses propriétés de grille */
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   margin-top: 15px;
-    min-width: 40px;     /* pour que les jours restent visibles */
-  padding: 6px 4px;
-  text-align: center;
-  border-radius: 10px;
 }
 
 .calendar-day {
   background: #f8fafc;
   padding: 12px 8px;
+  min-width: 0;
   text-align: center;
   border-radius: 12px;
   font-size: 13px;
@@ -478,8 +505,6 @@ body {
   flex-wrap: wrap;
 }
 
-
-
 /* Loading Animation */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
@@ -489,8 +514,18 @@ body {
 .loading {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Scrollbar du tableau */
+.users-section::-webkit-scrollbar {
+  height: 6px;
+}
+.users-section::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 3px;
+}
+
 /* ===============================
-   RESPONSIVE DASHBOARD FIX
+   RESPONSIVE
 ================================= */
 @media (max-width: 1024px) {
   .dashboard-root {
@@ -499,12 +534,8 @@ body {
   }
 
   .dashboard-grid {
-    grid-template-columns: 1fr; /* layout single column */
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-  }
-
-  .dashboard-right {
-    flex-direction: column;
   }
 
   .hero-inner {
@@ -517,14 +548,15 @@ body {
     font-size: 2rem;
   }
 
-  .cards-row, .counts-circles {
-    grid-template-columns: 1fr;
+  .cards-row {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 15px;
   }
 
-  .users-section {
-    overflow-x: auto;
-    width: 100%;
+  /* FIX : .counts-circles est en flex, pas en grid */
+  .counts-circles {
+    flex-direction: column;
+    gap: 15px;
   }
 
   .calendar {
@@ -533,26 +565,25 @@ body {
   }
 }
 
-/* Small devices */
 @media (max-width: 768px) {
   .circle-card h3 { font-size: 1.6rem; }
   .circle-card p { font-size: 1.1rem; }
+
   .service-card, .user-card { padding: 12px 10px; }
 
   .user-avatar { width: 65px; height: 65px; }
 
   .users-section {
     padding: 10px;
-    white-space: normal; /* allow wrapping */
   }
 
   .users-section table {
     font-size: 0.8rem;
-    width: 100%;
+    min-width: 480px;
   }
 
   .calendar-grid {
-    grid-template-columns: repeat(7, minmax(30px, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 5px;
   }
 
@@ -566,7 +597,6 @@ body {
   }
 }
 
-/* Extra small devices */
 @media (max-width: 480px) {
   .hero-left h1 { font-size: 1.5rem; }
   .circle-card h3 { font-size: 1.4rem; }
@@ -574,18 +604,19 @@ body {
 
   .service-card, .user-card { padding: 10px 8px; }
 
-  .users-section th, .users-section td {
-    padding: 4px 2px;
-    font-size: 0.7rem;
+  .users-section table {
+    min-width: 420px;
   }
 
-  .users-section table {
-    width: 100%;
-    display: block;
+  .users-section th, .users-section td {
+    padding: 8px 6px;
+    font-size: 0.75rem;
   }
+
+  /* FIX : on garde display: table (plus de display: block) pour aligner les colonnes */
 
   .calendar-grid {
-    grid-template-columns: repeat(7, minmax(25px, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 3px;
   }
 
@@ -599,13 +630,39 @@ body {
   }
 }
 
-/* Extra fixes */
-.users-section::-webkit-scrollbar {
-  height: 6px;
-}
-.users-section::-webkit-scrollbar-thumb {
-  background: var(--primary-light);
-  border-radius: 3px;
+/* ===============================
+   OVERRIDES SERVICES
+   (ciblent la structure, pas une classe précise, pour
+   écraser d'éventuels styles qui forcent les cartes à ~340px)
+================================= */
+.services-container {
+  padding: 1.25rem !important;
 }
 
+.services-container .services-section {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100%;
+}
 
+/* le parent direct des cartes devient une grille qui passe à la ligne */
+.services-container :has(> .service-card) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.services-container .service-card {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
