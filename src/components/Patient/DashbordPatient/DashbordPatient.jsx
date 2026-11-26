@@ -3,7 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import AlertService from "../../../Services/Alert";
 import RendezVousForm from "../RendezVousForm/RendezVousForm";
-import "./Dashbordpatient.css";
+import "./DashbordPatient.css";
 
 export default function DashbordPatient() {
   // ---------------------------
